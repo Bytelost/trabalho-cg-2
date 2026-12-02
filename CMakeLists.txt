@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(trabalho2 LANGUAGES CXX)
+
+# Configura o compilador para C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Compila todos os módulos em um único executável
+add_executable(T-Rex.x
+    src/main.cpp
+    src/model_loader.cpp
+    src/object.cpp
+    lib/winged_edge/winged_edge.cpp
+)
+target_include_directories(T-Rex.x PRIVATE include lib)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(T-Rex.x PRIVATE -Wall -Wextra -Wpedantic)
+endif()

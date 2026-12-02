@@ -1,0 +1,18 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/T-Rex.x.dir/link.d"
+  "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o.d"
+  "CMakeFiles/T-Rex.x.dir/src/main.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/src/main.cpp.o.d"
+  "CMakeFiles/T-Rex.x.dir/src/model_loader.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/src/model_loader.cpp.o.d"
+  "CMakeFiles/T-Rex.x.dir/src/object.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/src/object.cpp.o.d"
+  "T-Rex.x"
+  "T-Rex.x.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/T-Rex.x.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

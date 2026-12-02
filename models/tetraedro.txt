@@ -1,0 +1,11 @@
+# Tetraedro regular centrado na origem do universo
+v 1 1 1
+v 1 -1 -1
+v -1 1 -1
+v -1 -1 1
+
+# Quatro faces triangulares orientadas para fora
+f 1 2 3
+f 1 4 2
+f 1 3 4
+f 2 4 3

@@ -1,0 +1,3 @@
+/home/bytelost/trabalho2/build/CMakeFiles/T-Rex.x.dir
+/home/bytelost/trabalho2/build/CMakeFiles/edit_cache.dir
+/home/bytelost/trabalho2/build/CMakeFiles/rebuild_cache.dir

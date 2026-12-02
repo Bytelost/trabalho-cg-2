@@ -1,0 +1,2 @@
+/usr/bin/ar qc libwinged_edge.a CMakeFiles/winged_edge.dir/lib/winged_edge/winged_edge.cpp.o
+/usr/bin/ranlib libwinged_edge.a
