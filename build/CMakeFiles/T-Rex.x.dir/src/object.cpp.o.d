@@ -61,4 +61,5 @@ CMakeFiles/T-Rex.x.dir/src/object.cpp.o: \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/functional_hash.h \
  /usr/include/c++/16/bits/hash_bytes.h \
- /usr/include/c++/16/bits/vector.tcc
+ /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/array \
+ /usr/include/c++/16/compare

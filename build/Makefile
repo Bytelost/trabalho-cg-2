@@ -153,6 +153,102 @@ lib/camera/camera.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.s
 .PHONY : lib/camera/camera.cpp.s
 
+lib/color/ambient.o: lib/color/ambient.cpp.o
+.PHONY : lib/color/ambient.o
+
+# target to build an object file
+lib/color/ambient.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.o
+.PHONY : lib/color/ambient.cpp.o
+
+lib/color/ambient.i: lib/color/ambient.cpp.i
+.PHONY : lib/color/ambient.i
+
+# target to preprocess a source file
+lib/color/ambient.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.i
+.PHONY : lib/color/ambient.cpp.i
+
+lib/color/ambient.s: lib/color/ambient.cpp.s
+.PHONY : lib/color/ambient.s
+
+# target to generate assembly for a file
+lib/color/ambient.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.s
+.PHONY : lib/color/ambient.cpp.s
+
+lib/color/color.o: lib/color/color.cpp.o
+.PHONY : lib/color/color.o
+
+# target to build an object file
+lib/color/color.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o
+.PHONY : lib/color/color.cpp.o
+
+lib/color/color.i: lib/color/color.cpp.i
+.PHONY : lib/color/color.i
+
+# target to preprocess a source file
+lib/color/color.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.i
+.PHONY : lib/color/color.cpp.i
+
+lib/color/color.s: lib/color/color.cpp.s
+.PHONY : lib/color/color.s
+
+# target to generate assembly for a file
+lib/color/color.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.s
+.PHONY : lib/color/color.cpp.s
+
+lib/color/diffuse.o: lib/color/diffuse.cpp.o
+.PHONY : lib/color/diffuse.o
+
+# target to build an object file
+lib/color/diffuse.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o
+.PHONY : lib/color/diffuse.cpp.o
+
+lib/color/diffuse.i: lib/color/diffuse.cpp.i
+.PHONY : lib/color/diffuse.i
+
+# target to preprocess a source file
+lib/color/diffuse.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.i
+.PHONY : lib/color/diffuse.cpp.i
+
+lib/color/diffuse.s: lib/color/diffuse.cpp.s
+.PHONY : lib/color/diffuse.s
+
+# target to generate assembly for a file
+lib/color/diffuse.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.s
+.PHONY : lib/color/diffuse.cpp.s
+
+lib/color/specular.o: lib/color/specular.cpp.o
+.PHONY : lib/color/specular.o
+
+# target to build an object file
+lib/color/specular.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o
+.PHONY : lib/color/specular.cpp.o
+
+lib/color/specular.i: lib/color/specular.cpp.i
+.PHONY : lib/color/specular.i
+
+# target to preprocess a source file
+lib/color/specular.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.i
+.PHONY : lib/color/specular.cpp.i
+
+lib/color/specular.s: lib/color/specular.cpp.s
+.PHONY : lib/color/specular.s
+
+# target to generate assembly for a file
+lib/color/specular.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.s
+.PHONY : lib/color/specular.cpp.s
+
 lib/pipeline/pipeline.o: lib/pipeline/pipeline.cpp.o
 .PHONY : lib/pipeline/pipeline.o
 
@@ -309,6 +405,18 @@ help:
 	@echo "... lib/camera/camera.o"
 	@echo "... lib/camera/camera.i"
 	@echo "... lib/camera/camera.s"
+	@echo "... lib/color/ambient.o"
+	@echo "... lib/color/ambient.i"
+	@echo "... lib/color/ambient.s"
+	@echo "... lib/color/color.o"
+	@echo "... lib/color/color.i"
+	@echo "... lib/color/color.s"
+	@echo "... lib/color/diffuse.o"
+	@echo "... lib/color/diffuse.i"
+	@echo "... lib/color/diffuse.s"
+	@echo "... lib/color/specular.o"
+	@echo "... lib/color/specular.i"
+	@echo "... lib/color/specular.s"
 	@echo "... lib/pipeline/pipeline.o"
 	@echo "... lib/pipeline/pipeline.i"
 	@echo "... lib/pipeline/pipeline.s"

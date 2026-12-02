@@ -9,6 +9,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/bytelost/trabalho2/lib/camera/camera.cpp" "CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o.d"
+  "/home/bytelost/trabalho2/lib/color/ambient.cpp" "CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.o.d"
+  "/home/bytelost/trabalho2/lib/color/color.cpp" "CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o.d"
+  "/home/bytelost/trabalho2/lib/color/diffuse.cpp" "CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o.d"
+  "/home/bytelost/trabalho2/lib/color/specular.cpp" "CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o.d"
   "/home/bytelost/trabalho2/lib/pipeline/pipeline.cpp" "CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o.d"
   "/home/bytelost/trabalho2/lib/transformations/transformations.cpp" "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o.d"
   "/home/bytelost/trabalho2/lib/winged_edge/winged_edge.cpp" "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o.d"

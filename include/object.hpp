@@ -2,11 +2,32 @@
 
 #include "winged_edge/winged_edge.hpp"
 
-/// @brief Malha do cubo usada pela aplicação
-extern geometry::WingedEdgeMesh cube;
+#include <array>
 
-/// @brief Malha do tetraedro usada pela aplicação
-extern geometry::WingedEdgeMesh tetrahedron;
+struct ColorRGB {
+    double red;
+    double green;
+    double blue;
+};
 
-/// @brief Malha da esfera usada pela aplicação
-extern geometry::WingedEdgeMesh sphere;
+struct Material {
+    ColorRGB ambient;
+    ColorRGB diffuse;
+    ColorRGB specular;
+    double shininess;
+};
+
+struct SceneObject {
+    geometry::WingedEdgeMesh mesh{};
+    Material material;
+};
+
+struct PointLight {
+    std::array<double, 3> position;
+    ColorRGB intensity;
+};
+
+extern SceneObject cube;
+extern SceneObject tetrahedron;
+extern SceneObject sphere;
+extern PointLight sun;

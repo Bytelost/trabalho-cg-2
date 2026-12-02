@@ -173,4 +173,5 @@ CMakeFiles/T-Rex.x.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/allocated_ptr.h \
  /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/bits/unique_ptr.h \
  /usr/include/c++/16/bits/fs_dir.h /usr/include/c++/16/bits/fs_ops.h \
- /home/bytelost/trabalho2/include/object.hpp /usr/include/c++/16/iostream
+ /home/bytelost/trabalho2/include/object.hpp /usr/include/c++/16/array \
+ /usr/include/c++/16/compare /usr/include/c++/16/iostream
