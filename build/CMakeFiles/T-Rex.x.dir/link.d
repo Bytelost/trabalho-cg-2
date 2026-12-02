@@ -10,6 +10,7 @@ T-Rex.x: \
   CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o \
+  CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o \
@@ -66,6 +67,8 @@ CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o:
 CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o:
 
 CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o:
+
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o:
 
 CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o:
 

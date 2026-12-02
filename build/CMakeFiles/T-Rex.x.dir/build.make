@@ -184,10 +184,24 @@ CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/bytelost/trabalho2/lib/color/specular.cpp -o CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.s
 
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o: CMakeFiles/T-Rex.x.dir/flags.make
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o: /home/bytelost/trabalho2/lib/cut/cut.cpp
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o: CMakeFiles/T-Rex.x.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o -MF CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o.d -o CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o -c /home/bytelost/trabalho2/lib/cut/cut.cpp
+
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/bytelost/trabalho2/lib/cut/cut.cpp > CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.i
+
+CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/bytelost/trabalho2/lib/cut/cut.cpp -o CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.s
+
 CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o: CMakeFiles/T-Rex.x.dir/flags.make
 CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o: /home/bytelost/trabalho2/lib/pipeline/pipeline.cpp
 CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o: CMakeFiles/T-Rex.x.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o -MF CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o.d -o CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o -c /home/bytelost/trabalho2/lib/pipeline/pipeline.cpp
 
 CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.i: cmake_force
@@ -201,7 +215,7 @@ CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.s: cmake_force
 CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o: CMakeFiles/T-Rex.x.dir/flags.make
 CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o: /home/bytelost/trabalho2/lib/transformations/transformations.cpp
 CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o: CMakeFiles/T-Rex.x.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o -MF CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o.d -o CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o -c /home/bytelost/trabalho2/lib/transformations/transformations.cpp
 
 CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.i: cmake_force
@@ -215,7 +229,7 @@ CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.s: cmake_force
 CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o: CMakeFiles/T-Rex.x.dir/flags.make
 CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o: /home/bytelost/trabalho2/lib/winged_edge/winged_edge.cpp
 CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o: CMakeFiles/T-Rex.x.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o -MF CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o.d -o CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o -c /home/bytelost/trabalho2/lib/winged_edge/winged_edge.cpp
 
 CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.i: cmake_force
@@ -236,6 +250,7 @@ T__Rex_x_OBJECTS = \
 "CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o" \
 "CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o" \
 "CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o" \
+"CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o" \
 "CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o" \
 "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o" \
 "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o"
@@ -251,13 +266,14 @@ T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/color/ambient.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/color/color.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o
+T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o
 T-Rex.x: CMakeFiles/T-Rex.x.dir/build.make
 T-Rex.x: CMakeFiles/T-Rex.x.dir/compiler_depend.ts
 T-Rex.x: CMakeFiles/T-Rex.x.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable T-Rex.x"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/bytelost/trabalho2/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable T-Rex.x"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/T-Rex.x.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

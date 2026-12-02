@@ -249,6 +249,30 @@ lib/color/specular.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.s
 .PHONY : lib/color/specular.cpp.s
 
+lib/cut/cut.o: lib/cut/cut.cpp.o
+.PHONY : lib/cut/cut.o
+
+# target to build an object file
+lib/cut/cut.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o
+.PHONY : lib/cut/cut.cpp.o
+
+lib/cut/cut.i: lib/cut/cut.cpp.i
+.PHONY : lib/cut/cut.i
+
+# target to preprocess a source file
+lib/cut/cut.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.i
+.PHONY : lib/cut/cut.cpp.i
+
+lib/cut/cut.s: lib/cut/cut.cpp.s
+.PHONY : lib/cut/cut.s
+
+# target to generate assembly for a file
+lib/cut/cut.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.s
+.PHONY : lib/cut/cut.cpp.s
+
 lib/pipeline/pipeline.o: lib/pipeline/pipeline.cpp.o
 .PHONY : lib/pipeline/pipeline.o
 
@@ -417,6 +441,9 @@ help:
 	@echo "... lib/color/specular.o"
 	@echo "... lib/color/specular.i"
 	@echo "... lib/color/specular.s"
+	@echo "... lib/cut/cut.o"
+	@echo "... lib/cut/cut.i"
+	@echo "... lib/cut/cut.s"
 	@echo "... lib/pipeline/pipeline.o"
 	@echo "... lib/pipeline/pipeline.i"
 	@echo "... lib/pipeline/pipeline.s"

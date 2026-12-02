@@ -10,6 +10,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.o.d"
   "CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o"
   "CMakeFiles/T-Rex.x.dir/lib/color/specular.cpp.o.d"
+  "CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.o.d"
   "CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o"
   "CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o.d"
   "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o"

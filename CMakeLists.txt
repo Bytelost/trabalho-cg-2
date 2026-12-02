@@ -16,6 +16,7 @@ add_executable(T-Rex.x
     lib/color/color.cpp
     lib/color/diffuse.cpp
     lib/color/specular.cpp
+    lib/cut/cut.cpp
     lib/pipeline/pipeline.cpp
     lib/transformations/transformations.cpp
     lib/winged_edge/winged_edge.cpp
