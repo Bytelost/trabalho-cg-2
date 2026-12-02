@@ -129,6 +129,30 @@ T-Rex.x/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/build
 .PHONY : T-Rex.x/fast
 
+lib/camera/camera.o: lib/camera/camera.cpp.o
+.PHONY : lib/camera/camera.o
+
+# target to build an object file
+lib/camera/camera.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o
+.PHONY : lib/camera/camera.cpp.o
+
+lib/camera/camera.i: lib/camera/camera.cpp.i
+.PHONY : lib/camera/camera.i
+
+# target to preprocess a source file
+lib/camera/camera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.i
+.PHONY : lib/camera/camera.cpp.i
+
+lib/camera/camera.s: lib/camera/camera.cpp.s
+.PHONY : lib/camera/camera.s
+
+# target to generate assembly for a file
+lib/camera/camera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.s
+.PHONY : lib/camera/camera.cpp.s
+
 lib/transformations/transformations.o: lib/transformations/transformations.cpp.o
 .PHONY : lib/transformations/transformations.o
 
@@ -258,6 +282,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... T-Rex.x"
+	@echo "... lib/camera/camera.o"
+	@echo "... lib/camera/camera.i"
+	@echo "... lib/camera/camera.s"
 	@echo "... lib/transformations/transformations.o"
 	@echo "... lib/transformations/transformations.i"
 	@echo "... lib/transformations/transformations.s"

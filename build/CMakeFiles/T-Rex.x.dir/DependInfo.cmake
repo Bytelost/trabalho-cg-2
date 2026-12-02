@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/bytelost/trabalho2/lib/camera/camera.cpp" "CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o.d"
   "/home/bytelost/trabalho2/lib/transformations/transformations.cpp" "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o.d"
   "/home/bytelost/trabalho2/lib/winged_edge/winged_edge.cpp" "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o.d"
   "/home/bytelost/trabalho2/src/main.cpp" "CMakeFiles/T-Rex.x.dir/src/main.cpp.o" "gcc" "CMakeFiles/T-Rex.x.dir/src/main.cpp.o.d"
