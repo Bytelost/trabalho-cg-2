@@ -153,6 +153,30 @@ lib/camera/camera.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.s
 .PHONY : lib/camera/camera.cpp.s
 
+lib/pipeline/pipeline.o: lib/pipeline/pipeline.cpp.o
+.PHONY : lib/pipeline/pipeline.o
+
+# target to build an object file
+lib/pipeline/pipeline.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o
+.PHONY : lib/pipeline/pipeline.cpp.o
+
+lib/pipeline/pipeline.i: lib/pipeline/pipeline.cpp.i
+.PHONY : lib/pipeline/pipeline.i
+
+# target to preprocess a source file
+lib/pipeline/pipeline.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.i
+.PHONY : lib/pipeline/pipeline.cpp.i
+
+lib/pipeline/pipeline.s: lib/pipeline/pipeline.cpp.s
+.PHONY : lib/pipeline/pipeline.s
+
+# target to generate assembly for a file
+lib/pipeline/pipeline.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.s
+.PHONY : lib/pipeline/pipeline.cpp.s
+
 lib/transformations/transformations.o: lib/transformations/transformations.cpp.o
 .PHONY : lib/transformations/transformations.o
 
@@ -285,6 +309,9 @@ help:
 	@echo "... lib/camera/camera.o"
 	@echo "... lib/camera/camera.i"
 	@echo "... lib/camera/camera.s"
+	@echo "... lib/pipeline/pipeline.o"
+	@echo "... lib/pipeline/pipeline.i"
+	@echo "... lib/pipeline/pipeline.s"
 	@echo "... lib/transformations/transformations.o"
 	@echo "... lib/transformations/transformations.i"
 	@echo "... lib/transformations/transformations.s"

@@ -12,6 +12,7 @@ add_executable(T-Rex.x
     src/model_loader.cpp
     src/object.cpp
     lib/camera/camera.cpp
+    lib/pipeline/pipeline.cpp
     lib/transformations/transformations.cpp
     lib/winged_edge/winged_edge.cpp
 )

@@ -6,6 +6,7 @@ T-Rex.x: \
   CMakeFiles/T-Rex.x.dir/src/model_loader.cpp.o \
   CMakeFiles/T-Rex.x.dir/src/object.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o \
+  CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o \
   CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
@@ -53,6 +54,8 @@ CMakeFiles/T-Rex.x.dir/src/model_loader.cpp.o:
 CMakeFiles/T-Rex.x.dir/src/object.cpp.o:
 
 CMakeFiles/T-Rex.x.dir/lib/camera/camera.cpp.o:
+
+CMakeFiles/T-Rex.x.dir/lib/pipeline/pipeline.cpp.o:
 
 CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o:
 
