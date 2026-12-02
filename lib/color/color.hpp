@@ -12,4 +12,8 @@ ColorRGB calculateLighting(
     const PointLight& light,
     const ColorRGB& ambientLight);
 
+std::vector<ColorRGB> calculateVertexColors(
+    const SceneObject& object, const PointLight& light, const ColorRGB& ambientLight,
+    const std::array<double, 3>& viewDirection);
+
 }

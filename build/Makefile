@@ -225,6 +225,30 @@ lib/color/diffuse.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/diffuse.cpp.s
 .PHONY : lib/color/diffuse.cpp.s
 
+lib/color/mesh_lighting.o: lib/color/mesh_lighting.cpp.o
+.PHONY : lib/color/mesh_lighting.o
+
+# target to build an object file
+lib/color/mesh_lighting.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/mesh_lighting.cpp.o
+.PHONY : lib/color/mesh_lighting.cpp.o
+
+lib/color/mesh_lighting.i: lib/color/mesh_lighting.cpp.i
+.PHONY : lib/color/mesh_lighting.i
+
+# target to preprocess a source file
+lib/color/mesh_lighting.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/mesh_lighting.cpp.i
+.PHONY : lib/color/mesh_lighting.cpp.i
+
+lib/color/mesh_lighting.s: lib/color/mesh_lighting.cpp.s
+.PHONY : lib/color/mesh_lighting.s
+
+# target to generate assembly for a file
+lib/color/mesh_lighting.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/color/mesh_lighting.cpp.s
+.PHONY : lib/color/mesh_lighting.cpp.s
+
 lib/color/specular.o: lib/color/specular.cpp.o
 .PHONY : lib/color/specular.o
 
@@ -272,6 +296,30 @@ lib/cut/cut.s: lib/cut/cut.cpp.s
 lib/cut/cut.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/cut/cut.cpp.s
 .PHONY : lib/cut/cut.cpp.s
+
+lib/fillpoly/fillpoly.o: lib/fillpoly/fillpoly.cpp.o
+.PHONY : lib/fillpoly/fillpoly.o
+
+# target to build an object file
+lib/fillpoly/fillpoly.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/fillpoly/fillpoly.cpp.o
+.PHONY : lib/fillpoly/fillpoly.cpp.o
+
+lib/fillpoly/fillpoly.i: lib/fillpoly/fillpoly.cpp.i
+.PHONY : lib/fillpoly/fillpoly.i
+
+# target to preprocess a source file
+lib/fillpoly/fillpoly.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/fillpoly/fillpoly.cpp.i
+.PHONY : lib/fillpoly/fillpoly.cpp.i
+
+lib/fillpoly/fillpoly.s: lib/fillpoly/fillpoly.cpp.s
+.PHONY : lib/fillpoly/fillpoly.s
+
+# target to generate assembly for a file
+lib/fillpoly/fillpoly.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/fillpoly/fillpoly.cpp.s
+.PHONY : lib/fillpoly/fillpoly.cpp.s
 
 lib/pipeline/pipeline.o: lib/pipeline/pipeline.cpp.o
 .PHONY : lib/pipeline/pipeline.o
@@ -345,6 +393,54 @@ lib/winged_edge/winged_edge.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.s
 .PHONY : lib/winged_edge/winged_edge.cpp.s
 
+src/game_motion.o: src/game_motion.cpp.o
+.PHONY : src/game_motion.o
+
+# target to build an object file
+src/game_motion.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_motion.cpp.o
+.PHONY : src/game_motion.cpp.o
+
+src/game_motion.i: src/game_motion.cpp.i
+.PHONY : src/game_motion.i
+
+# target to preprocess a source file
+src/game_motion.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_motion.cpp.i
+.PHONY : src/game_motion.cpp.i
+
+src/game_motion.s: src/game_motion.cpp.s
+.PHONY : src/game_motion.s
+
+# target to generate assembly for a file
+src/game_motion.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_motion.cpp.s
+.PHONY : src/game_motion.cpp.s
+
+src/game_scene.o: src/game_scene.cpp.o
+.PHONY : src/game_scene.o
+
+# target to build an object file
+src/game_scene.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_scene.cpp.o
+.PHONY : src/game_scene.cpp.o
+
+src/game_scene.i: src/game_scene.cpp.i
+.PHONY : src/game_scene.i
+
+# target to preprocess a source file
+src/game_scene.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_scene.cpp.i
+.PHONY : src/game_scene.cpp.i
+
+src/game_scene.s: src/game_scene.cpp.s
+.PHONY : src/game_scene.s
+
+# target to generate assembly for a file
+src/game_scene.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/game_scene.cpp.s
+.PHONY : src/game_scene.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -417,6 +513,54 @@ src/object.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/object.cpp.s
 .PHONY : src/object.cpp.s
 
+src/scene_renderer.o: src/scene_renderer.cpp.o
+.PHONY : src/scene_renderer.o
+
+# target to build an object file
+src/scene_renderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/scene_renderer.cpp.o
+.PHONY : src/scene_renderer.cpp.o
+
+src/scene_renderer.i: src/scene_renderer.cpp.i
+.PHONY : src/scene_renderer.i
+
+# target to preprocess a source file
+src/scene_renderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/scene_renderer.cpp.i
+.PHONY : src/scene_renderer.cpp.i
+
+src/scene_renderer.s: src/scene_renderer.cpp.s
+.PHONY : src/scene_renderer.s
+
+# target to generate assembly for a file
+src/scene_renderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/scene_renderer.cpp.s
+.PHONY : src/scene_renderer.cpp.s
+
+src/web_server.o: src/web_server.cpp.o
+.PHONY : src/web_server.o
+
+# target to build an object file
+src/web_server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/web_server.cpp.o
+.PHONY : src/web_server.cpp.o
+
+src/web_server.i: src/web_server.cpp.i
+.PHONY : src/web_server.i
+
+# target to preprocess a source file
+src/web_server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/web_server.cpp.i
+.PHONY : src/web_server.cpp.i
+
+src/web_server.s: src/web_server.cpp.s
+.PHONY : src/web_server.s
+
+# target to generate assembly for a file
+src/web_server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/src/web_server.cpp.s
+.PHONY : src/web_server.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -438,12 +582,18 @@ help:
 	@echo "... lib/color/diffuse.o"
 	@echo "... lib/color/diffuse.i"
 	@echo "... lib/color/diffuse.s"
+	@echo "... lib/color/mesh_lighting.o"
+	@echo "... lib/color/mesh_lighting.i"
+	@echo "... lib/color/mesh_lighting.s"
 	@echo "... lib/color/specular.o"
 	@echo "... lib/color/specular.i"
 	@echo "... lib/color/specular.s"
 	@echo "... lib/cut/cut.o"
 	@echo "... lib/cut/cut.i"
 	@echo "... lib/cut/cut.s"
+	@echo "... lib/fillpoly/fillpoly.o"
+	@echo "... lib/fillpoly/fillpoly.i"
+	@echo "... lib/fillpoly/fillpoly.s"
 	@echo "... lib/pipeline/pipeline.o"
 	@echo "... lib/pipeline/pipeline.i"
 	@echo "... lib/pipeline/pipeline.s"
@@ -453,6 +603,12 @@ help:
 	@echo "... lib/winged_edge/winged_edge.o"
 	@echo "... lib/winged_edge/winged_edge.i"
 	@echo "... lib/winged_edge/winged_edge.s"
+	@echo "... src/game_motion.o"
+	@echo "... src/game_motion.i"
+	@echo "... src/game_motion.s"
+	@echo "... src/game_scene.o"
+	@echo "... src/game_scene.i"
+	@echo "... src/game_scene.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
@@ -462,6 +618,12 @@ help:
 	@echo "... src/object.o"
 	@echo "... src/object.i"
 	@echo "... src/object.s"
+	@echo "... src/scene_renderer.o"
+	@echo "... src/scene_renderer.i"
+	@echo "... src/scene_renderer.s"
+	@echo "... src/web_server.o"
+	@echo "... src/web_server.i"
+	@echo "... src/web_server.s"
 .PHONY : help
 
 

@@ -1,6 +1,9 @@
 CMakeFiles/T-Rex.x.dir/src/main.cpp.o: \
  /home/bytelost/trabalho2/src/main.cpp /usr/include/stdc-predef.h \
- /home/bytelost/trabalho2/include/model_loader.hpp \
+ /home/bytelost/trabalho2/include/game_scene.hpp \
+ /home/bytelost/trabalho2/lib/fillpoly/fillpoly.hpp \
+ /home/bytelost/trabalho2/lib/cut/cut.hpp \
+ /home/bytelost/trabalho2/include/object.hpp \
  /home/bytelost/trabalho2/lib/winged_edge/winged_edge.hpp \
  /usr/include/c++/16/cstddef \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h \
@@ -61,8 +64,11 @@ CMakeFiles/T-Rex.x.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/functional_hash.h \
  /usr/include/c++/16/bits/hash_bytes.h \
- /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/filesystem \
- /usr/include/c++/16/bits/fs_fwd.h /usr/include/c++/16/system_error \
+ /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/array \
+ /usr/include/c++/16/compare \
+ /home/bytelost/trabalho2/include/model_loader.hpp \
+ /usr/include/c++/16/filesystem /usr/include/c++/16/bits/fs_fwd.h \
+ /usr/include/c++/16/system_error \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h \
  /usr/include/c++/16/cerrno /usr/include/errno.h \
  /usr/include/bits/errno.h /usr/include/linux/errno.h \
@@ -173,5 +179,5 @@ CMakeFiles/T-Rex.x.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/allocated_ptr.h \
  /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/bits/unique_ptr.h \
  /usr/include/c++/16/bits/fs_dir.h /usr/include/c++/16/bits/fs_ops.h \
- /home/bytelost/trabalho2/include/object.hpp /usr/include/c++/16/array \
- /usr/include/c++/16/compare /usr/include/c++/16/iostream
+ /home/bytelost/trabalho2/include/web_server.hpp \
+ /usr/include/c++/16/iostream

@@ -66,6 +66,8 @@ struct WingedEdgeMesh {
     std::vector<Face> faces;
 };
 
+std::vector<Index> faceVertexIndices(const WingedEdgeMesh& mesh, Index face);
+
 /**
  * @class geometry::MeshBuilder
  * @brief Constrói uma malha a partir de vértices e contornos

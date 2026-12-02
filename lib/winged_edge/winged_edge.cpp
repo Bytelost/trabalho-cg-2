@@ -12,6 +12,26 @@
 namespace geometry {
 
 /**
+ * @brief Recupera os vértices da face na ordem do contorno
+ * @param mesh Malha à qual pertence a face
+ * @param face Índice da face
+ * @return Índices dos vértices na ordem de percurso
+ */
+std::vector<Index> faceVertexIndices(const WingedEdgeMesh& mesh, Index face) {
+    // Segue as arestas pelo lado correspondente à face
+    const Index first = mesh.faces[face].incidentEdge;
+    Index current = first;
+    std::vector<Index> vertices;
+    do {
+        const auto& edge = mesh.edges[current];
+        const bool followsEdge = edge.left.face == face;
+        vertices.push_back(followsEdge ? edge.start : edge.end);
+        current = followsEdge ? edge.left.next : edge.right.next;
+    } while (current != first);
+    return vertices;
+}
+
+/**
  * @brief Acrescenta um vértice em coordenadas do universo
  * @param x Coordenada no eixo X
  * @param y Coordenada no eixo Y

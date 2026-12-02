@@ -9,6 +9,11 @@
 #include <limits>
 #include <stdexcept>
 
+/**
+ * @struct camera::CameraBasis
+ * @brief Eixos unitários horizontal, vertical e de observação expressos no universo
+ */
+
 namespace camera {
 namespace {
 

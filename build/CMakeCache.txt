@@ -195,6 +195,15 @@ CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
+//Arguments to supply to pkg-config
+PKG_CONFIG_ARGN:STRING=
+
+//pkg-config executable
+PKG_CONFIG_EXECUTABLE:FILEPATH=/usr/bin/pkg-config
+
+//Path to a library.
+pkgcfg_lib_Libevent_event:FILEPATH=/usr/lib/libevent.so
+
 //Value Computed by CMake
 trabalho2_BINARY_DIR:STATIC=/home/bytelost/trabalho2/build
 
@@ -349,4 +358,50 @@ CMAKE_UNAME:INTERNAL=/usr/bin/uname
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Deprecated.  Use -W[no-]deprecated instead.
 CMAKE_WARN_DEPRECATED:INTERNAL=ON
+//Details about finding PkgConfig
+FIND_PACKAGE_MESSAGE_DETAILS_PkgConfig:INTERNAL=[/usr/bin/pkg-config][v3.0.10()]
+Libevent_CFLAGS:INTERNAL=-I/usr/include
+Libevent_CFLAGS_I:INTERNAL=
+Libevent_CFLAGS_OTHER:INTERNAL=
+Libevent_FOUND:INTERNAL=1
+Libevent_INCLUDEDIR:INTERNAL=/usr/include
+Libevent_INCLUDE_DIRS:INTERNAL=/usr/include
+Libevent_LDFLAGS:INTERNAL=-L/usr/lib;-levent
+Libevent_LDFLAGS_OTHER:INTERNAL=
+Libevent_LIBDIR:INTERNAL=/usr/lib
+Libevent_LIBRARIES:INTERNAL=event
+Libevent_LIBRARY_DIRS:INTERNAL=/usr/lib
+Libevent_LIBS:INTERNAL=
+Libevent_LIBS_L:INTERNAL=
+Libevent_LIBS_OTHER:INTERNAL=
+Libevent_LIBS_PATHS:INTERNAL=
+Libevent_MODULE_NAME:INTERNAL=libevent
+Libevent_PREFIX:INTERNAL=/usr
+Libevent_STATIC_CFLAGS:INTERNAL=-I/usr/include
+Libevent_STATIC_CFLAGS_I:INTERNAL=
+Libevent_STATIC_CFLAGS_OTHER:INTERNAL=
+Libevent_STATIC_INCLUDE_DIRS:INTERNAL=/usr/include
+Libevent_STATIC_LDFLAGS:INTERNAL=-L/usr/lib;-levent
+Libevent_STATIC_LDFLAGS_OTHER:INTERNAL=
+Libevent_STATIC_LIBDIR:INTERNAL=
+Libevent_STATIC_LIBRARIES:INTERNAL=event
+Libevent_STATIC_LIBRARY_DIRS:INTERNAL=/usr/lib
+Libevent_STATIC_LIBS:INTERNAL=
+Libevent_STATIC_LIBS_L:INTERNAL=
+Libevent_STATIC_LIBS_OTHER:INTERNAL=
+Libevent_STATIC_LIBS_PATHS:INTERNAL=
+Libevent_VERSION:INTERNAL=2.1.13
+Libevent_libevent_INCLUDEDIR:INTERNAL=
+Libevent_libevent_LIBDIR:INTERNAL=
+Libevent_libevent_PREFIX:INTERNAL=
+Libevent_libevent_VERSION:INTERNAL=
+//ADVANCED property for variable: PKG_CONFIG_ARGN
+PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: PKG_CONFIG_EXECUTABLE
+PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
+__pkg_config_arguments_Libevent:INTERNAL=REQUIRED;IMPORTED_TARGET;libevent
+__pkg_config_checked_Libevent:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_Libevent_event
+pkgcfg_lib_Libevent_event-ADVANCED:INTERNAL=1
+prefix_result:INTERNAL=/usr/lib
 

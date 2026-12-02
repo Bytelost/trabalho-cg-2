@@ -28,6 +28,6 @@ struct PointLight {
 };
 
 extern SceneObject cube;
-extern SceneObject tetrahedron;
+extern SceneObject pyramid;
 extern SceneObject sphere;
 extern PointLight sun;

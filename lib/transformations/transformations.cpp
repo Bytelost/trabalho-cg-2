@@ -1,6 +1,6 @@
 /**
  * @file
- * @brief Translação e rotação 3D em coordenadas homogêneas
+ * @brief Transformações geométricas 3D em coordenadas homogêneas
  */
 
 #include "transformations.hpp"
@@ -19,7 +19,7 @@ constexpr double radiansPerDegree = 3.14159265358979323846 / 180.0;
 
 /**
  * @brief Multiplica a matriz de transformação 4 × 4 pela matriz de pontos 4 × N
- * @param transformation Matriz de translação ou rotação
+ * @param transformation Matriz homogênea de escala, rotação ou translação
  * @param[in,out] vertices Vértices com as coordenadas no universo
  */
 void applyTransformation(const Matrix4x4& transformation, std::vector<Vertex>& vertices) {
@@ -65,6 +65,24 @@ void translate(double dx, double dy, double dz, std::vector<Vertex>& vertices) {
         {1, 0, 0, dx},
         {0, 1, 0, dy},
         {0, 0, 1, dz},
+        {0, 0, 0, 1},
+    }};
+
+    applyTransformation(transformation, vertices);
+}
+
+/**
+ * @brief Escala o objeto nos três eixos em relação à origem
+ * @param sx Fator no eixo X
+ * @param sy Fator no eixo Y
+ * @param sz Fator no eixo Z
+ * @param[in,out] vertices Vértices do objeto
+ */
+void scale(double sx, double sy, double sz, std::vector<Vertex>& vertices) {
+    const Matrix4x4 transformation{{
+        {sx, 0, 0, 0},
+        {0, sy, 0, 0},
+        {0, 0, sz, 0},
         {0, 0, 0, 1},
     }};
 

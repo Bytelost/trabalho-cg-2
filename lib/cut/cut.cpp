@@ -6,11 +6,25 @@
 #include "cut.hpp"
 #include "pipeline/pipeline.hpp"
 
+#include <stdexcept>
 #include <utility>
+
+/**
+ * @struct cut::ClippedVertex
+ * @brief Posição no universo, posição projetada com profundidade e cor de um vértice do recorte
+ */
+
+/**
+ * @struct cut::ClippedFace
+ * @brief Índice da face de origem e contorno resultante do recorte
+ */
 
 namespace cut {
 namespace {
 
+/**
+ * @brief Eixo e limite de corte com indicação do lado interno do volume
+ */
 struct ClipPlane {
     std::size_t axis;
     double limit;
@@ -67,6 +81,11 @@ std::vector<ClippedVertex> clipAgainstPlane(
                     interpolate(previous->screen[1], current.screen[1]),
                     interpolate(previous->screen[2], current.screen[2]),
                 },
+                {
+                    interpolate(previous->color.red, current.color.red),
+                    interpolate(previous->color.green, current.color.green),
+                    interpolate(previous->color.blue, current.color.blue),
+                },
             };
 
             // Mantém a interseção exatamente sobre o plano de corte
@@ -89,25 +108,27 @@ std::vector<ClippedVertex> clipAgainstPlane(
 /**
  * @brief Projeta os vértices e recorta cada face da malha
  * @param mesh Malha com os vértices em coordenadas absolutas do universo
- * @return Contornos recortados com posições prontas para iluminação e desenho
+ * @param colors Cores por vértice na ordem da malha ou vetor vazio para recorte geométrico
+ * @return Contornos recortados com posições e cores interpoladas nas interseções
+ * @throws std::invalid_argument Se um vetor de cores preenchido tiver tamanho diferente do número de vértices
  */
-std::vector<ClippedFace> clipMesh(const geometry::WingedEdgeMesh& mesh) {
+std::vector<ClippedFace> clipMesh(const geometry::WingedEdgeMesh& mesh,
+                                  const std::vector<ColorRGB>& colors) {
+    if (!colors.empty() && colors.size() != mesh.vertices.size()) {
+        throw std::invalid_argument("A malha deve ter uma cor por vértice");
+    }
+
     // Projeta cada vértice compartilhado uma vez
     const auto projected = pipeline::worldToScreen(mesh.vertices);
     std::vector<ClippedFace> result;
     for (geometry::Index face = 0; face < mesh.faces.size(); ++face) {
-        // Recupera o contorno seguindo as arestas do lado que pertence à face
+        // Reúne as posições e as cores do contorno original
         std::vector<ClippedVertex> polygon;
-        const auto first = mesh.faces[face].incidentEdge;
-        auto current = first;
-        do {
-            const auto& edge = mesh.edges[current];
-            const bool followsEdge = edge.left.face == face;
-            const auto vertex = followsEdge ? edge.start : edge.end;
+        for (const auto vertex : geometry::faceVertexIndices(mesh, face)) {
             const auto& screen = projected[vertex];
-            polygon.push_back({mesh.vertices[vertex], {screen.x, screen.y, screen.z}});
-            current = followsEdge ? edge.left.next : edge.right.next;
-        } while (current != first);
+            const ColorRGB color = colors.empty() ? ColorRGB{} : colors[vertex];
+            polygon.push_back({mesh.vertices[vertex], {screen.x, screen.y, screen.z}, color});
+        }
 
         // Descarta o contorno quando restam menos de três vértices
         for (const auto& plane : planes) {
