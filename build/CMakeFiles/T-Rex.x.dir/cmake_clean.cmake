@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/T-Rex.x.dir/link.d"
+  "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o"
+  "CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o.d"
   "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o"
   "CMakeFiles/T-Rex.x.dir/lib/winged_edge/winged_edge.cpp.o.d"
   "CMakeFiles/T-Rex.x.dir/src/main.cpp.o"

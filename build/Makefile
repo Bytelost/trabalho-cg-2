@@ -129,6 +129,30 @@ T-Rex.x/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/build
 .PHONY : T-Rex.x/fast
 
+lib/transformations/transformations.o: lib/transformations/transformations.cpp.o
+.PHONY : lib/transformations/transformations.o
+
+# target to build an object file
+lib/transformations/transformations.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.o
+.PHONY : lib/transformations/transformations.cpp.o
+
+lib/transformations/transformations.i: lib/transformations/transformations.cpp.i
+.PHONY : lib/transformations/transformations.i
+
+# target to preprocess a source file
+lib/transformations/transformations.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.i
+.PHONY : lib/transformations/transformations.cpp.i
+
+lib/transformations/transformations.s: lib/transformations/transformations.cpp.s
+.PHONY : lib/transformations/transformations.s
+
+# target to generate assembly for a file
+lib/transformations/transformations.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/T-Rex.x.dir/build.make CMakeFiles/T-Rex.x.dir/lib/transformations/transformations.cpp.s
+.PHONY : lib/transformations/transformations.cpp.s
+
 lib/winged_edge/winged_edge.o: lib/winged_edge/winged_edge.cpp.o
 .PHONY : lib/winged_edge/winged_edge.o
 
@@ -234,6 +258,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... T-Rex.x"
+	@echo "... lib/transformations/transformations.o"
+	@echo "... lib/transformations/transformations.i"
+	@echo "... lib/transformations/transformations.s"
 	@echo "... lib/winged_edge/winged_edge.o"
 	@echo "... lib/winged_edge/winged_edge.i"
 	@echo "... lib/winged_edge/winged_edge.s"
