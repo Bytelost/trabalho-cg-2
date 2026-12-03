@@ -25,6 +25,7 @@ double calculateSpecular(const Vector3& normal, const Vector3& lightDirection, c
         return 0.0;
     }
 
+    // Constrói R pela reflexão de L em torno da normal unitária da superfície
     const Vector3 reflected{
         2.0 * diffuse * normal[0] - lightDirection[0],
         2.0 * diffuse * normal[1] - lightDirection[1],

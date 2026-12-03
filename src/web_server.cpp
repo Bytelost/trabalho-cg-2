@@ -73,6 +73,7 @@ std::string encodeFrame(const fillpoly::Framebuffer& frame) {
  * @throws std::runtime_error Se a abertura ou transferência do conteúdo falhar
  */
 std::string readAsset(const char* path) {
+    // Abre em modo binário para preservar os bytes que formarão a resposta
     std::ifstream file(path, std::ios::binary);
     if (!file) {
         throw std::runtime_error(std::string("Falha ao abrir ") + path);
@@ -97,6 +98,7 @@ void sendBody(evhttp_request* request, const char* type, const std::string& body
         evhttp_send_error(request, HTTP_INTERNAL, nullptr);
         return;
     }
+    // Publica o tipo do recurso e entrega o buffer de resposta ao Libevent
     evhttp_add_header(evhttp_request_get_output_headers(request), "Content-Type", type);
     evhttp_send_reply(request, HTTP_OK, nullptr, buffer.get());
 }
@@ -114,8 +116,9 @@ void handleRequest(evhttp_request* request, void* context) {
     // Usa um relógio monotônico para manter a velocidade independente da taxa de quadros
     using Clock = std::chrono::steady_clock;
     static const auto start = Clock::now();
-    static PlayerJump jump;
+    static PlayerJump jump; // O servidor local mantém uma partida compartilhada pelas requisições
     const std::chrono::duration<double> elapsed = Clock::now() - start;
+    // Aceita POST para o comando e GET para a consulta de quadros e recursos
     const bool jumpRoute = path && std::string_view(path) == "/api/jump";
     const auto method = evhttp_request_get_command(request);
     if (method != (jumpRoute ? EVHTTP_REQ_POST : EVHTTP_REQ_GET)) {
@@ -133,7 +136,7 @@ void handleRequest(evhttp_request* request, void* context) {
     // Atualiza a cena antes de converter o quadro em bytes RGBA
     if (path && std::string_view(path) == "/api/frame/all") {
         try {
-            updateGameScene(server.scene, elapsed.count(), jump.height(elapsed.count()));
+            motion::updateGameScene(server.scene, elapsed.count(), jump);
             const auto frame = renderGameScene(server.scene);
             evhttp_add_header(evhttp_request_get_output_headers(request), "Cache-Control", "no-store");
             sendBody(request, "application/octet-stream", encodeFrame(frame));
@@ -165,6 +168,7 @@ void handleRequest(evhttp_request* request, void* context) {
  * @throws std::runtime_error Se a leitura da interface, a inicialização ou o laço do servidor falhar
  */
 void runWebServer(GameScene& scene) {
+    // Carrega os recursos fixos uma vez e informa ao Canvas as dimensões reais do framebuffer
     Routes routes{{
         {"/", "text/html; charset=utf-8", readAsset("web/index.html")},
         {"/style.css", "text/css; charset=utf-8", readAsset("web/style.css")},
@@ -182,6 +186,7 @@ void runWebServer(GameScene& scene) {
     if (!server || evhttp_bind_socket(server.get(), "127.0.0.1", 8080) != 0) {
         throw std::runtime_error("Falha ao iniciar o servidor em 127.0.0.1:8080");
     }
+    // Registra o contexto que permanece válido enquanto o laço do servidor atende requisições
     evhttp_set_allowed_methods(server.get(), EVHTTP_REQ_GET | EVHTTP_REQ_POST);
     evhttp_set_timeout(server.get(), 10);
     ServerContext context{routes, scene};

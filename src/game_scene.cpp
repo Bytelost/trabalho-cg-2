@@ -1,121 +1,136 @@
 /**
  * @file
- * @brief Modelos, dimensões e posições dos objetos da corrida
+ * @brief Montagem e posicionamento dos modelos da corrida no universo
+ * @details O material pertence ao papel da instância e as coordenadas iniciais vêm dos TXT
+ * floorY define a altura de apoio dos modelos e o fundo visual é pintado pelo renderizador
  */
 #include "game_scene.hpp"
+
+#include "camera/camera.hpp"
+#include "pipeline/pipeline.hpp"
 #include "transformations/transformations.hpp"
 
-#include "game_motion.hpp"
-
-/**
- * @struct GameScene
- * @brief Instâncias do jogador, obstáculos, decorações e Sol com a fonte de luz da corrida
- */
+#include <algorithm>
+#include <utility>
 
 namespace {
 
-constexpr double floorY = -1.7;
+constexpr double floorY = -1.7; // Altura de apoio usada para posicionar as malhas
 constexpr double playerX = -4.6;
-constexpr double playerHalfSize = 0.63;
+constexpr double playerHalfSize = 0.63; // Semiaresta do cubo depois da escala
 constexpr double sunRadius = 0.64;
 
-// Obstáculos verdes na pista
 /**
- * @brief Posição inicial e fatores de escala de uma pirâmide da pista
+ * @brief Define a posição inicial em X e o raio de um cacto
  */
-struct Obstacle {
+struct CactusLayout {
     double initialX;
-    double width;
-    double height;
-};
-
-constexpr Obstacle obstacles[] = {
-    {0.4, 1.2, 1.55},
-    {4.0, 1.4, 1.85},
-};
-
-// Esferas amarelas atrás da pista
-/**
- * @brief Posição horizontal, profundidade e raio de uma esfera de fundo
- */
-struct Decoration {
-    double x;
-    double z;
     double radius;
 };
 
-constexpr Decoration decorations[] = {
-    {-7.0, -4.0, 1.15},
-    {-3.3, -5.2, 0.675},
-    {0.5, -6.0, 1.4},
-    {5.2, -4.5, 0.9},
-};
+constexpr CactusLayout cacti[] = {{0.4, 0.775}, {4.0, 0.925}};
 
 /**
- * @brief Parte dos vértices locais do TXT e aplica escala, rotação e translação para o universo
- * @param[in,out] instance Instância que recebe os vértices transformados
- * @param model Modelo que fornece as coordenadas locais originais
- * @param size Fatores de escala em X, Y e Z
- * @param position Coordenadas no universo para onde a origem local é transladada
- * @param angle Rotação em graus em torno do eixo Y local
+ * @brief Prepara uma cópia da malha do TXT para movimentos sucessivos
+ * @param model Cópia do objeto base com sua geometria e seu material
+ * @param size Fatores de escala nos eixos X, Y e Z
+ * @param position Posição inicial do pivô no universo
+ * @return Instância posicionada e cópia de seus vértices em repouso
  */
-void setPose(SceneObject& instance, const SceneObject& model, std::array<double, 3> size, std::array<double, 3> position, double angle = 0.0) {
-    // Recupera a forma original para que os movimentos não se acumulem entre quadros
-    auto& vertices = instance.mesh.vertices;
-    vertices = model.mesh.vertices;
-
-    // Gira em torno da origem local antes de posicionar a instância na cena
+MovingObject createMovingObject(SceneObject model, std::array<double, 3> size, std::array<double, 3> position) {
+    // Ajusta o tamanho e leva o modelo à posição inicial no universo
+    auto& vertices = model.mesh.vertices;
     geometry::scale(size[0], size[1], size[2], vertices);
-    if (angle != 0.0) {
-        geometry::rotateY(angle, vertices);
-    }
     geometry::translate(position[0], position[1], position[2], vertices);
+
+    // Guarda a pose de partida para calcular cada quadro de forma independente
+    auto restVertices = vertices;
+    return {std::move(model), std::move(restVertices), position};
 }
+
+/**
+ * @brief Cria o jogador a partir do cubo vermelho
+ * @return Cubo com escala uniforme e material do jogador
+ */
+MovingObject createPlayer() {
+    return createMovingObject({cube, playerMaterial}, {playerHalfSize, playerHalfSize, playerHalfSize}, {playerX, floorY + playerHalfSize, 0.0});
+}
+
+/**
+ * @brief Cria um cacto a partir da esfera facetada do TXT
+ * @param layout Posição inicial em X e raio do obstáculo
+ * @return Esfera verde apoiada na pista com o pivô no centro
+ */
+MovingObject createCactus(const CactusLayout& layout) {
+    // O centro fica um raio acima do chão para apoiar a esfera na posição de repouso
+    const auto [x, radius] = layout;
+    return createMovingObject({sphere, cactusMaterial}, {radius, radius, radius}, {x, floorY + radius, 0.0});
+}
+
+/**
+ * @brief Cria uma pirâmide amarela fixa no fundo da pista
+ * @param x Posição horizontal do centro no universo
+ * @param z Profundidade do centro no universo
+ * @param size Fator de escala uniforme da pirâmide
+ * @return Decoração com material, tamanho e posição finais
+ */
+SceneObject createDecoration(double x, double z, double size) {
+    // Copia a pirâmide do TXT e define a reflexão da superfície amarela
+    SceneObject decoration{pyramid, decorationMaterial};
+
+    // Posiciona a base da pirâmide sobre o chão depois da escala
+    auto& vertices = decoration.mesh.vertices;
+    geometry::scale(size, size, size, vertices);
+    geometry::translate(x, floorY, z, vertices);
+    return decoration;
+}
+
+/**
+ * @brief Cria a esfera que representa o Sol com emissão de luz branca
+ * @return Objeto emissor com malha esférica amarela e intensidade branca para iluminar a cena
+ */
+EmissiveObject createSun() {
+    constexpr double y = 3.55;
+    constexpr double z = 0.5;
+
+    // Mede os extremos da esfera facetada na horizontal da janela ortográfica
+    const auto& u = camera::getCameraBasis().u;
+    const auto horizontalOffset = [&](const geometry::Vertex& v) {
+        return sunRadius * (u[0] * v.x + u[1] * v.y + u[2] * v.z);
+    };
+    const auto& vertices = sphere.vertices;
+    const auto [leftmost, rightmost] = std::minmax_element(vertices.begin(), vertices.end(),
+        [&](const auto& a, const auto& b) { return horizontalOffset(a) < horizontalOffset(b); });
+
+    // Resolve a posição X do centro no universo para cada borda mantendo Y e Z fixos
+    const auto& eye = camera::VRP;
+    const double offset = u[1] * (y - eye[1]) + u[2] * (z - eye[2]);
+    // Como a câmera é fixa e u possui componente X, a equação horizontal tem solução em X
+    const double startX = eye[0] + (pipeline::right - horizontalOffset(*rightmost) - offset) / u[0];
+    const double endX = eye[0] + (pipeline::left - horizontalOffset(*leftmost) - offset) / u[0];
+
+    // O mesmo centro posiciona a esfera amarela e a fonte branca na partida
+    // Os coeficientes escolhidos suavizam a queda da intensidade ao longo da pista
+    const PointLight sunlight{{startX, y, z}, {1.0, 1.0, 1.0}, {1.0, 0.02, 0.001}};
+    return {createMovingObject({sphere, sunMaterial}, {sunRadius, sunRadius, sunRadius}, sunlight.position),
+            sunlight, endX};
+}
+
 
 }
 
 /**
- * @brief Instancia as malhas Winged Edge carregadas dos três TXT e monta a cena inicial
- * @pre As malhas do cubo, da pirâmide e da esfera já foram carregadas dos TXT
- * @return Cena com as oito instâncias posicionadas e a fonte de luz no instante inicial
+ * @brief Monta a corrida com oito instâncias dos três modelos carregados dos TXT
+ * @pre As malhas do cubo, da pirâmide e da esfera já foram carregadas
+ * @return Cena posicionada no instante inicial com o jogador no chão
  */
 GameScene createGameScene() {
-    GameScene scene{cube, {pyramid, pyramid}, {sphere, sphere, sphere, sphere}, sphere, sun};
-
-    // Posiciona as quatro esferas fixas e aplica o material amarelo
-    for (std::size_t i = 0; i < scene.decorations.size(); ++i) {
-        const auto& [x, z, radius] = decorations[i];
-        auto& decoration = scene.decorations[i];
-        decoration.material = {{0.68, 0.47, 0.08}, {0.94, 0.70, 0.18}, {0.03, 0.03, 0.03}, 8};
-        setPose(decoration, sphere, {radius, radius, radius}, {x, floorY + radius, z});
-    }
-
-    // Posiciona os objetos móveis no instante inicial
-    updateGameScene(scene, 0.0, 0.0);
-    return scene;
-}
-
-/**
- * @brief Atualiza os objetos móveis no universo preservando as arestas e faces de cada instância
- * @param[in,out] scene Cena persistente da corrida
- * @param elapsedSeconds Tempo transcorrido em segundos
- * @param jumpHeight Altura do salto acima da pista
- */
-void updateGameScene(GameScene& scene, double elapsedSeconds, double jumpHeight) {
-    // Desloca o cubo conforme a altura atual do salto
-    setPose(scene.player, cube, {playerHalfSize, playerHalfSize, playerHalfSize},
-            {playerX, floorY + playerHalfSize + jumpHeight, 0.0});
-
-    // Gira cada pirâmide em seu eixo e avança em direção ao jogador
-    const double angle = motion::cactusAngle(elapsedSeconds);
-    for (std::size_t i = 0; i < scene.obstacles.size(); ++i) {
-        const auto& obstacle = obstacles[i];
-        const double x = motion::cactusX(obstacle.initialX, elapsedSeconds);
-        setPose(scene.obstacles[i], pyramid, {obstacle.width, obstacle.height, obstacle.width},
-                {x, floorY, 0.0}, angle);
-    }
-
-    // Mantém a esfera solar e a luz branca na mesma posição
-    scene.sunlight = motion::sunlightAt(elapsedSeconds, sunRadius);
-    setPose(scene.solarSphere, sphere, {sunRadius, sunRadius, sunRadius}, scene.sunlight.position);
+    // Monta o jogador, os obstáculos, as decorações e o Sol a partir dos modelos
+    return {
+        createPlayer(),
+        {createCactus(cacti[0]), createCactus(cacti[1])},
+        {createDecoration(-7.0, -4.0, 2.3), createDecoration(-3.3, -5.2, 1.35),
+         createDecoration(0.5, -6.0, 2.8), createDecoration(5.2, -4.5, 1.8)},
+        createSun()
+    };
 }

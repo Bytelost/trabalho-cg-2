@@ -1,6 +1,8 @@
 /**
  * @file
- * @brief Construção dos vértices, arestas e faces da malha winged-edge
+ * @brief Construção dos vértices, arestas e faces da malha Winged Edge
+ * @details A representação de fronteira das seções 3.2 e 3.3 usa a conectividade do sólido
+ * Nesta estrutura cada aresta tem até duas faces e cada lado mantém seu próprio ciclo
  */
 
 #include "winged_edge.hpp"
@@ -22,6 +24,7 @@ std::vector<Index> faceVertexIndices(const WingedEdgeMesh& mesh, Index face) {
     const Index first = mesh.faces[face].incidentEdge;
     Index current = first;
     std::vector<Index> vertices;
+    // Segue o sentido do contorno até reencontrar a aresta de entrada
     do {
         const auto& edge = mesh.edges[current];
         const bool followsEdge = edge.left.face == face;
@@ -38,6 +41,7 @@ std::vector<Index> faceVertexIndices(const WingedEdgeMesh& mesh, Index face) {
  * @param z Coordenada no eixo Z
  */
 void MeshBuilder::addVertex(double x, double y, double z) {
+    // A primeira face incidente preencherá o índice da aresta deste vértice
     mesh.vertices.push_back({x, y, z});
 }
 
@@ -90,6 +94,7 @@ void MeshBuilder::validateFace(const std::vector<Index>& loop) const {
  * @throws std::runtime_error Se o contorno não puder ser inserido na malha
  */
 void MeshBuilder::addFace(const std::vector<Index>& loop) {
+    // Valida o contorno antes de alterar as tabelas de conectividade
     validateFace(loop);
 
     // Monta a sequência de arestas na ordem do contorno

@@ -12,6 +12,7 @@ main {
   min-height: 100vh;
   min-height: 100dvh;
 }
+/* Ajusta a exibição à janela preservando a proporção do framebuffer */
 canvas {
   display: block;
   width: 100%;
@@ -19,6 +20,7 @@ canvas {
   height: 100dvh;
   object-fit: contain;
 }
+/* Sobrepõe o estado da conexão à imagem do jogo */
 #status {
   position: absolute;
   margin: 0;
@@ -26,6 +28,7 @@ canvas {
   background: #152225;
   border-radius: 0.4rem;
 }
+/* Mantém o lembrete do teclado junto à borda inferior */
 .controls {
   position: absolute;
   bottom: 1rem;

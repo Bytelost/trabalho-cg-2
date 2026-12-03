@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(trabalho2 LANGUAGES CXX)
 
+# Localiza cabeçalhos e opções de ligação do servidor HTTP
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(Libevent REQUIRED IMPORTED_TARGET libevent)
 
@@ -30,6 +31,7 @@ add_executable(T-Rex.x
     lib/transformations/transformations.cpp
     lib/winged_edge/winged_edge.cpp
 )
+# Expõe os cabeçalhos do projeto ao alvo e liga o executável ao Libevent
 target_include_directories(T-Rex.x PRIVATE include lib)
 target_link_libraries(T-Rex.x PRIVATE PkgConfig::Libevent)
 

@@ -1,3 +1,4 @@
+// Obtém o Canvas de destino e o elemento que informa falhas de conexão
 const canvas = document.querySelector("#viewport");
 const status = document.querySelector("#status");
 const context = canvas.getContext("2d");
@@ -8,6 +9,7 @@ const context = canvas.getContext("2d");
  * @return Promessa concluída após tratar o evento e a resposta do servidor
  */
 window.addEventListener("keydown", async (event) => {
+  // Espaço dispara um único comando por pressão e evita a rolagem da página
   if (event.code !== "Space") return;
   event.preventDefault();
   if (event.repeat) return;
@@ -30,6 +32,7 @@ async function drawFrame() {
     const response = await fetch("/api/frame/all", {cache: "no-store"});
     if (!response.ok) throw new Error("Falha ao receber o quadro");
 
+    // Interpreta quatro bytes por pixel na mesma ordem RGBA enviada pelo servidor
     const pixels = new Uint8ClampedArray(await response.arrayBuffer());
     context.putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
     status.hidden = true;
@@ -53,6 +56,7 @@ async function startScene() {
     const metadata = await fetch("/api/scene");
     if (!metadata.ok) throw new Error("Falha ao receber a cena");
 
+    // Ajusta a resolução interna do Canvas antes do primeiro quadro
     const {width, height} = await metadata.json();
     canvas.width = width;
     canvas.height = height;

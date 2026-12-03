@@ -73,6 +73,7 @@ void loadMesh(const std::filesystem::path& path, WingedEdgeMesh& mesh) {
             throw std::runtime_error("Falha durante a leitura do modelo");
         }
 
+        // Substitui o destino somente após validar a leitura completa e a presença de faces
         mesh = std::move(builder).finish();
     } catch (const std::runtime_error& error) {
         // Acrescenta o arquivo e a linha à mensagem de erro

@@ -16,7 +16,8 @@ namespace color::detail {
  * @return Fator difuso entre zero e um
  */
 double calculateDiffuse(const Vector3& normal, const Vector3& lightDirection) {
-    // Zera a contribuição quando a luz fica atrás da superfície
+    // O produto N · L é o cosseno de incidência e fica negativo quando a luz está atrás
+    // Com direções unitárias o fator máximo vale um para incidência perpendicular
     return std::clamp(dot(normal, lightDirection), 0.0, 1.0);
 }
 

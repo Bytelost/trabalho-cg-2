@@ -13,6 +13,7 @@ namespace geometry {
 namespace {
 
 using Matrix4x4 = std::array<std::array<double, 4>, 4>;
+// Uma linha por componente homogênea e uma coluna por vértice da malha
 using PointMatrix = std::array<std::vector<double>, 4>;
 
 constexpr double radiansPerDegree = 3.14159265358979323846 / 180.0;
@@ -79,6 +80,7 @@ void translate(double dx, double dy, double dz, std::vector<Vertex>& vertices) {
  * @param[in,out] vertices Vértices do objeto
  */
 void scale(double sx, double sy, double sz, std::vector<Vertex>& vertices) {
+    // Multiplica cada coordenada pelo fator da diagonal e conserva w igual a um
     const Matrix4x4 transformation{{
         {sx, 0, 0, 0},
         {0, sy, 0, 0},

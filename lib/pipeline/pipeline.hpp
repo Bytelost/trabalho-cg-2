@@ -20,6 +20,7 @@ inline constexpr double viewportY = 0.0;
 inline constexpr double viewportWidth = 1280.0;
 inline constexpr double viewportHeight = 720.0;
 
+// Devolve XY contínuo em pixels e Z normalizado preservando os índices originais
 std::vector<geometry::Vertex> worldToScreen(const std::vector<geometry::Vertex>& vertices);
 
 }

@@ -16,9 +16,9 @@ inline constexpr Vector3 viewUp{0.0, 1.0, 0.0};
 
 // Eixos unitários da câmera nas coordenadas do universo
 struct CameraBasis {
-    Vector3 u;
-    Vector3 v;
-    Vector3 n;
+    Vector3 u; // Horizontal da câmera expressa no universo
+    Vector3 v; // Vertical corrigida a partir de viewUp
+    Vector3 n; // Sentido de observação do VRP para P
 };
 
 const CameraBasis& getCameraBasis();

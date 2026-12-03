@@ -1,6 +1,10 @@
 /**
  * @file
  * @brief Pipeline ortográfico de Alvy Ray Smith com +Z na direção do olhar
+ * @details Nesta implementação cada ponto é uma coluna e a matriz da direita atua primeiro
+ * A composição termina em XY contínuo para preservar os atributos nas interseções
+ * O FillPoly converte os limites em pixels durante a varredura
+ * No memo view84 a passagem final para pixels inclui M de meio pixel seguida de floor
  */
 
 #include "pipeline.hpp"
@@ -15,6 +19,7 @@ namespace {
 
 using Matrix = std::array<std::array<double, 4>, 4>;
 
+// Rejeita na compilação volumes degenerados e dimensões que impediriam a normalização
 static_assert(left < right && bottom < top, "A janela ortográfica deve ter área positiva");
 static_assert(0 < near && near < far, "As distâncias de recorte devem ser positivas e crescentes");
 static_assert(viewportWidth > 0 && viewportHeight > 0, "A região de desenho deve ter área positiva");
@@ -24,6 +29,7 @@ static_assert(viewportWidth > 0 && viewportHeight > 0, "A região de desenho dev
  * @return Matriz de translação pelo negativo da posição da câmera
  */
 Matrix makeA() {
+    // A última coluna subtrai a posição da câmera de cada ponto do universo
     const auto& [x, y, z] = camera::VRP;
     return {{
         {1, 0, 0, -x},
@@ -38,6 +44,7 @@ Matrix makeA() {
  * @return Matriz com os eixos u, v e n nas linhas
  */
 Matrix makeB() {
+    // Cada linha projeta o ponto deslocado em um dos eixos unitários da câmera
     const auto& [u, v, n] = camera::getCameraBasis();
     return {{
         {u[0], u[1], u[2], 0},
@@ -86,6 +93,7 @@ Matrix makeOrthographicScale() {
  * @return Matriz que troca o sinal de Y
  */
 Matrix makeJ() {
+    // O eixo vertical da tela cresce para baixo
     return {{
         {1, 0, 0, 0},
         {0, -1, 0, 0},
@@ -99,6 +107,7 @@ Matrix makeJ() {
  * @return Matriz que divide X e Y por dois e soma meio a cada eixo
  */
 Matrix makeK() {
+    // Mapeia os extremos normalizados de XY para zero e um
     return {{
         {0.5, 0, 0, 0.5},
         {0, 0.5, 0, 0.5},
@@ -112,6 +121,7 @@ Matrix makeK() {
  * @return Matriz com as dimensões e a origem do viewport
  */
 Matrix makeL() {
+    // Escala XY pelo tamanho em pixels e soma a origem da viewport
     return {{
         {viewportWidth, 0, 0, viewportX},
         {0, viewportHeight, 0, viewportY},
@@ -149,6 +159,7 @@ Matrix makeWorldToScreenMatrix() {
     const Matrix orthographic = multiply(makeOrthographicScale(), makeOrthographicTranslation());
     const Matrix viewport = multiply(makeL(), multiply(makeK(), makeJ()));
 
+    // Com pontos coluna a matriz mais à direita atua primeiro
     return multiply(viewport, multiply(orthographic, view));
 }
 
@@ -169,6 +180,7 @@ std::vector<geometry::Vertex> worldToScreen(const std::vector<geometry::Vertex>&
     std::vector<geometry::Vertex> result;
     result.reserve(vertices.size());
     for (const auto& vertex : vertices) {
+        // A última parcela corresponde à coordenada homogênea w igual a um
         const auto coordinate = [&vertex](const std::array<double, 4>& row) {
             return row[0] * vertex.x + row[1] * vertex.y + row[2] * vertex.z + row[3];
         };

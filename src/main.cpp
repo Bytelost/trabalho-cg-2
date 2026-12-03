@@ -17,15 +17,15 @@
 int main() {
     try {
         // Preenche a malha global correspondente a cada arquivo
-        geometry::loadMesh("models/cubo.txt", cube.mesh);
-        geometry::loadMesh("models/piramide.txt", pyramid.mesh);
-        geometry::loadMesh("models/esfera.txt", sphere.mesh);
+        geometry::loadMesh("models/cubo.txt", cube);
+        geometry::loadMesh("models/piramide.txt", pyramid);
+        geometry::loadMesh("models/esfera.txt", sphere);
 
         // Instancia os modelos antes de atender aos pedidos de quadros
         auto scene = createGameScene();
         runWebServer(scene);
     } catch (const std::exception& error) {
-        // Exibe o diagnóstico do carregador no terminal
+        // Exibe o diagnóstico do carregamento ou da execução do servidor no terminal
         std::cerr << error.what() << '\n';
         return 1;
     }

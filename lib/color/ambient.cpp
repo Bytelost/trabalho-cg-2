@@ -14,6 +14,7 @@ namespace color::detail {
  * @return Cor ambiente refletida pela superfície
  */
 ColorRGB calculateAmbient(const ColorRGB& reflectance, const ColorRGB& ambientLight) {
+    // Multiplica a intensidade ambiente global por Ka separadamente em R, G e B
     return {
         reflectance.red * ambientLight.red,
         reflectance.green * ambientLight.green,

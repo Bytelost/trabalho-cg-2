@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corrida das pirâmides</title>
+  <title>Corrida das esferas</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/viewer.js" defer></script>
 </head>
 <body>
-  <main aria-label="Corrida das pirâmides">
+  <main aria-label="Corrida das esferas">
+    <!-- Recebe a imagem renderizada pelo backend em resolução de viewport -->
     <canvas id="viewport" width="1280" height="720" role="img"
-            aria-label="Cubo vermelho na pista com obstáculos verdes, esferas amarelas ao fundo e Sol no céu">
+            aria-label="Cubo vermelho na pista com obstáculos esféricos verdes, pirâmides amarelas ao fundo e Sol no céu">
       Este navegador não oferece suporte ao Canvas.
     </canvas>
+    <!-- Exibe o comando de salto e o estado da comunicação com o servidor -->
     <p class="controls"><kbd>Espaço</kbd> para pular</p>
     <p role="status" id="status">Carregando a cena…</p>
   </main>

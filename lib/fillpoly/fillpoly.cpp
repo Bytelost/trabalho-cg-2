@@ -1,6 +1,9 @@
 /**
  * @file
  * @brief Preenchimento incremental de polígonos com cor Gouraud e teste de profundidade
+ * @details As faces convexas dos modelos permitem um único intervalo por linha
+ * A cobertura segue o intervalo fechado no mínimo e aberto no máximo da seção 6.9.2
+ * Para faces côncavas a mesma seção descreve a ordenação e o pareamento de todas as interseções
  */
 
 #include "fillpoly.hpp"
@@ -64,12 +67,14 @@ int pixelBoundary(double coordinate, int limit) {
  * @brief Interpola a cor e a profundidade entre os extremos da scanline
  * @param line Interseções esquerda e direita
  * @param y Linha do framebuffer
- * @param frame Destino de cor e profundidade
+ * @param[in,out] frame Destino de cor e profundidade
  */
 void fillSpan(const Scanline& line, int y, Framebuffer& frame) {
+    // Arredonda os extremos para os índices inteiros e limita o intervalo à largura do quadro
     const auto& [left, right] = line;
     const int first = pixelBoundary(left.x, frame.width);
-    const int end = static_cast<int>(std::clamp(std::floor(right.x) + 1, 0.0, double(frame.width)));
+    // O primeiro inteiro maior ou igual a X direito já pertence ao intervalo seguinte
+    const int end = pixelBoundary(right.x, frame.width);
     if (first >= end) {
         return;
     }
@@ -89,10 +94,12 @@ void fillSpan(const Scanline& line, int y, Framebuffer& frame) {
     double depth = left.depth + offset * depthStep;
     std::size_t pixel = static_cast<std::size_t>(y) * frame.width + first;
     for (int x = first; x < end; ++x, ++pixel) {
+        // Só o fragmento mais próximo substitui a cor e a profundidade armazenadas
         if (depth < frame.depths[pixel]) {
             frame.depths[pixel] = depth;
             frame.colors[pixel] = color;
         }
+        // Avança uma coluna mesmo quando a amostra fica oculta
         color.red += rgbStep.red;
         color.green += rgbStep.green;
         color.blue += rgbStep.blue;
@@ -115,6 +122,7 @@ Framebuffer::Framebuffer(int width, int height, double originX, double originY)
     if (width <= 0 || height <= 0) {
         throw std::invalid_argument("O framebuffer deve ter dimensões positivas");
     }
+    // Inicializa as cores em zero e deixa qualquer profundidade finita passar no primeiro teste
     const auto pixels = static_cast<std::size_t>(width) * height;
     colors.resize(pixels);
     depths.assign(pixels, std::numeric_limits<double>::infinity());
@@ -123,7 +131,7 @@ Framebuffer::Framebuffer(int width, int height, double originX, double originY)
 /**
  * @brief Preenche uma face convexa com um intervalo por scanline
  * @param face Contorno recortado com posição de tela, profundidade e RGB
- * @param frame Destino compartilhado pelas faces da cena
+ * @param[in,out] frame Destino compartilhado pelas faces da cena
  */
 void fillPolygon(const cut::ClippedFace& face, Framebuffer& frame) {
     if (face.vertices.size() < 3) {
@@ -144,6 +152,7 @@ void fillPolygon(const cut::ClippedFace& face, Framebuffer& frame) {
 
         const double topY = top->screen[1] - frame.originY;
         const double bottomY = bottom->screen[1] - frame.originY;
+        // Inclui a primeira linha inteira e exclui o extremo inferior para tratar vértices compartilhados
         const int first = pixelBoundary(topY, frame.height);
         const int end = pixelBoundary(bottomY, frame.height);
         if (first >= end) {
@@ -174,6 +183,7 @@ void fillPolygon(const cut::ClippedFace& face, Framebuffer& frame) {
             if (point.x < line.left.x) line.left = point;
             if (point.x > line.right.x) line.right = point;
 
+            // Soma os incrementos de uma linha inteira antes de visitar o próximo Y
             point.x += xStep;
             point.depth += depthStep;
             point.color.red += rgbStep.red;

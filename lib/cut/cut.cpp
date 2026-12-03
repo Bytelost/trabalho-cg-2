@@ -1,6 +1,9 @@
 /**
  * @file
  * @brief Recorte de polígonos pelo algoritmo de Sutherland–Hodgman
+ * @details A seção 6.12.5 descreve o recorte sucessivo contra cada borda
+ * Aqui o volume inclui também os planos próximo e distante e o mapeamento ortográfico
+ * permite interpolar posição no universo, profundidade e cor com o mesmo fator t
  */
 
 #include "cut.hpp"
@@ -26,9 +29,9 @@ namespace {
  * @brief Eixo e limite de corte com indicação do lado interno do volume
  */
 struct ClipPlane {
-    std::size_t axis;
+    std::size_t axis; // Coordenada testada com X em 0, Y em 1 e Z em 2
     double limit;
-    bool lower;
+    bool lower; // Verdadeiro quando o interior fica acima do limite mínimo
 };
 
 // Os quatro limites do viewport e os dois limites de profundidade
@@ -61,11 +64,13 @@ std::vector<ClippedVertex> clipAgainstPlane(
     double previousDistance = signedDistance(*previous);
     for (const ClippedVertex& current : polygon) {
         const double currentDistance = signedDistance(current);
+        // Extremos estritamente em lados opostos geram uma nova interseção
         const bool crossing = (previousDistance < 0.0 && currentDistance > 0.0)
                            || (previousDistance > 0.0 && currentDistance < 0.0);
 
         // Usa o mesmo fator de interseção na tela e no universo
         if (crossing) {
+            // A distância ao plano varia linearmente ao longo da aresta na projeção ortográfica
             const double t = previousDistance / (previousDistance - currentDistance);
             const auto interpolate = [t](double start, double end) {
                 return start + t * (end - start);
@@ -137,6 +142,7 @@ std::vector<ClippedFace> clipMesh(const geometry::WingedEdgeMesh& mesh,
                 break;
             }
         }
+        // Só um contorno com pelo menos três pontos pode alimentar o preenchimento
         if (polygon.size() >= 3) {
             result.push_back({face, std::move(polygon)});
         }

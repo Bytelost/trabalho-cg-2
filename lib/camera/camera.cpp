@@ -1,6 +1,8 @@
 /**
  * @file
  * @brief Cálculo dos eixos da câmera na convenção de Alvy Ray Smith
+ * @details VRP, P e viewUp descrevem a câmera no universo
+ * A projeção ortográfica usa Z positivo para a frente e um observador comum na direção oposta
  */
 
 #include "camera.hpp"
@@ -35,6 +37,7 @@ double dot(const Vector3& a, const Vector3& b) {
  * @throws std::invalid_argument Se o comprimento for zero ou não finito
  */
 Vector3 normalize(const Vector3& direction, const char* error) {
+    // Obtém o comprimento e verifica se a divisão define uma direção unitária
     const double length = std::hypot(direction[0], direction[1], direction[2]);
     if (length == 0.0 || !std::isfinite(length)) {
         throw std::invalid_argument(error);

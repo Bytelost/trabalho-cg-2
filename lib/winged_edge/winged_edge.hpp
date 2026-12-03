@@ -84,7 +84,7 @@ private:
     void validateFace(const std::vector<Index>& loop) const;
 
     WingedEdgeMesh mesh;
-    std::map<std::pair<Index, Index>, Index> lookup;
+    std::map<std::pair<Index, Index>, Index> lookup; // Extremos ordenados da aresta para seu índice durante a construção
 };
 
 }
